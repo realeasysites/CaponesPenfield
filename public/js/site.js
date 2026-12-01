@@ -1,4 +1,12 @@
 (() => {
+  // hero video: pick a size, honor reduced motion, pause when off screen
+  const hv = document.querySelector('[data-hero-video]');
+  if (hv && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const small = innerWidth < 900 || (navigator.connection && /2g|3g/.test(navigator.connection.effectiveType || ''));
+    hv.src = small ? hv.dataset.srcSmall : hv.dataset.src;
+    hv.play().catch(() => {});
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? hv.play().catch(() => {}) : hv.pause())).observe(hv);
+  }
   // mobile drawer
   const b = document.querySelector('[data-burger]'), d = document.querySelector('[data-drawer]');
   if (b && d) b.addEventListener('click', () => {

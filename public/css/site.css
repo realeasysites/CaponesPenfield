@@ -82,12 +82,12 @@ p{margin:0 0 1em}
 .hero-bg.kb{animation:kb 26s ease-in-out infinite alternate}
 @keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-1%,2%)}}
 .hero::after{content:"";position:absolute;inset:0;z-index:1;
-  background:radial-gradient(ellipse at 65% 55%,transparent 0,rgba(0,0,0,.25) 45%,rgba(0,0,0,.8) 100%),
-  linear-gradient(0deg,rgba(11,9,9,1) 0,rgba(11,9,9,.7) 28%,rgba(11,9,9,0) 62%),
-  linear-gradient(90deg,rgba(11,9,9,.85) 0,rgba(11,9,9,.25) 55%,rgba(11,9,9,0) 80%)}
+  background:radial-gradient(ellipse at 62% 50%,transparent 0,rgba(0,0,0,.15) 45%,rgba(0,0,0,.75) 100%),
+  linear-gradient(0deg,rgba(11,9,9,1) 0,rgba(11,9,9,.6) 26%,rgba(11,9,9,0) 58%),
+  linear-gradient(90deg,rgba(11,9,9,.82) 0,rgba(11,9,9,.3) 45%,rgba(11,9,9,0) 70%)}
 .smoke{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
 .smoke i{position:absolute;bottom:-30%;width:70vw;height:70vw;border-radius:50%;
-  background:radial-gradient(circle,rgba(230,220,205,.12),transparent 62%);filter:blur(30px);animation:smoke 22s linear infinite}
+  background:radial-gradient(circle,rgba(230,220,205,.08),transparent 62%);filter:blur(30px);animation:smoke 22s linear infinite}
 .smoke i:nth-child(1){left:-10%}
 .smoke i:nth-child(2){left:35%;animation-delay:-8s;animation-duration:28s}
 .smoke i:nth-child(3){left:60%;animation-delay:-15s;animation-duration:25s}
@@ -365,3 +365,4 @@ p{margin:0 0 1em}
   .evtag{left:34%}
 }
 @media (prefers-reduced-motion:reduce){.grain,.smoke i,.hero-bg.kb,.scroll-cue span{animation:none}*{scroll-behavior:auto}}
+@media (max-width:520px){.hero-pre b{display:none}.hero-pre{gap:6px 12px}}

@@ -95,7 +95,7 @@ app.use(express.json({ limit: '100kb' }));
 app.use(express.static(path.join(__dirname, 'public'), {
   setHeaders(res, p) {
     if (/\.(woff2?|ttf)$/.test(p)) res.setHeader('Cache-Control', 'public, max-age=2592000');
-    else if (/\.(webp|png|jpg|svg)$/.test(p)) res.setHeader('Cache-Control', 'public, max-age=86400');
+    else if (/\.(webp|png|jpg|svg|mp4)$/.test(p)) res.setHeader('Cache-Control', 'public, max-age=86400');
     else res.setHeader('Cache-Control', 'no-cache');
   }
 }));

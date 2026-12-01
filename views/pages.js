@@ -49,6 +49,7 @@ function head(s, { title, desc, path = '/', bodyClass = '' }) {
 <link rel="icon" href="/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,700;0,6..96,900;1,6..96,500;1,6..96,700&family=Oswald:wght@500;600&family=Special+Elite&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/img/hero-pizza.webp">
 <link rel="stylesheet" href="/css/site.css?v=${V['css/site.css']}">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head><body class="${bodyClass}"><div class="grain" aria-hidden="true"></div>`;
@@ -129,8 +130,10 @@ function itemRow(i) {
 
 function heroMedia(s) {
   const poster = s.heroPoster || '/img/hero-pizza.webp';
-  return s.heroVideo
-    ? `<video class="hero-bg" autoplay muted loop playsinline preload="metadata" poster="${esc(poster)}" aria-hidden="true"><source src="${esc(s.heroVideo)}" type="video/mp4"></video>`
+  const vid = s.heroVideo === 'none' ? '' : (s.heroVideo || '/video/hero-1080.mp4');
+  const small = s.heroVideo ? vid : '/video/hero-720.mp4';
+  return vid
+    ? `<video class="hero-bg" data-hero-video data-src="${esc(vid)}" data-src-small="${esc(small)}" autoplay muted loop playsinline preload="none" poster="${esc(poster)}" aria-hidden="true"></video>`
     : `<img class="hero-bg kb" src="${esc(poster)}" alt="" aria-hidden="true" fetchpriority="high">`;
 }
 
