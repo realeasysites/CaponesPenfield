@@ -173,7 +173,7 @@ app.delete('/api/admin/inquiries/:id', requireAdmin, (req, res) => {
   db.prepare('DELETE FROM inquiries WHERE id = ?').run(+req.params.id); res.json({ ok: true });
 });
 app.post('/api/admin/settings', requireAdmin, (req, res) => {
-  const allowed = ['announcement', 'announcementOn', 'phone', 'email', 'address', 'orderUrl', 'deliveryUrl', 'rewardsUrl', 'giftCardsUrl', 'appUrl', 'facebookUrl', 'rochesterOrderUrl', 'hours'];
+  const allowed = ['announcement', 'announcementOn', 'phone', 'email', 'address', 'orderUrl', 'deliveryUrl', 'rewardsUrl', 'giftCardsUrl', 'appUrl', 'facebookUrl', 'rochesterOrderUrl', 'hours', 'heroVideo', 'heroPoster'];
   for (const [k, v] of Object.entries(req.body || {})) if (allowed.includes(k)) setSetting(k, v);
   res.json({ ok: true, settings: getSettings() });
 });
