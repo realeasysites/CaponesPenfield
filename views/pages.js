@@ -260,6 +260,25 @@ function home(s, menu) {
     </div>
   </section>
 
+  <section class="boss" id="boss">
+    <div class="boss-copy">
+      ${fedora}
+      <p class="kicker light">Straight From the Boss</p>
+      <h2>Bryan’s in the kitchen.<em>And on Facebook.</em></h2>
+      <p>Owner Bryan Dezio posts what’s coming out of the oven, the specials and the behind-the-counter action. Follow the boss so you’re first to know.</p>
+      <a class="btn btn-red btn-lg" href="${esc(s.bossUrl || 'https://www.facebook.com/bryan.dezio')}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.4H7.6V14h2.7v8z"/></svg>Follow Bryan on Facebook</a>
+    </div>
+    ${(() => {
+      const posts = (Array.isArray(s.fbPosts) ? s.fbPosts : []).map(u => String(u).trim()).filter(u => /^https:\/\/(www\.|m\.|web\.)?(facebook\.com|fb\.watch)\//.test(u)).slice(0, 3);
+      if (!posts.length) return `<a class="boss-card" href="${esc(s.bossUrl || 'https://www.facebook.com/bryan.dezio')}" target="_blank" rel="noopener"><figure class="polaroid still"><img src="/img/hero-pizza.webp" alt="Fresh pepperoni pie on the counter at Capone's" width="1920" height="1080" loading="lazy"><figcaption>Fresh off the boss’s feed →</figcaption></figure></a>`;
+      return `<div class="boss-posts n${posts.length}">${posts.map(u => {
+        const vid = /\/(videos|reel|watch)|fb\.watch/.test(u);
+        const src = `https://www.facebook.com/plugins/${vid ? 'video' : 'post'}.php?href=${encodeURIComponent(u)}&show_text=${vid ? 'false' : 'true'}&width=380`;
+        return `<div class="boss-post${vid ? ' vid' : ''}"><iframe src="${esc(src)}" title="Post from Bryan Dezio on Facebook" loading="lazy" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div>`;
+      }).join('')}</div>`;
+    })()}
+  </section>
+
   <section class="joint" id="joint">
     <div class="joint-card">
       <p class="kicker">The Joint</p>
