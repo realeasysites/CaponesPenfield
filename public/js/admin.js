@@ -66,6 +66,9 @@
           <input name="announcement" value="${esc(s.announcement)}" placeholder="Today's special, holiday hours…"></fieldset>
         <fieldset><legend>Hours (leave blank = closed)</legend>${DAYS.map(d => `<div class="hr"><span>${d}</span>
           <input name="o_${d}" value="${esc((h[d] || [])[0] || '')}" placeholder="11:00 AM"><em>to</em><input name="c_${d}" value="${esc((h[d] || [])[1] || '')}" placeholder="9:00 PM"></div>`).join('')}</fieldset>
+        <fieldset><legend>Game Day (Bills) section</legend>
+          <label class="chk"><input type="checkbox" name="billsOn" ${s.billsOn === false ? '' : 'checked'}> Show the Game Day section</label>
+          <input name="billsSpecial" value="${esc(s.billsSpecial || '')}" placeholder="This week’s play, e.g. a game-day special"></fieldset>
         <fieldset><legend>Boss’s Desk: featured Facebook posts</legend>
           <p class="hint" style="margin:0">Paste up to 3 links to public Facebook posts or reels, one per line. They show on the homepage in the "Straight From the Boss" section. Tip: on a post, tap ⋯ → Copy link.</p>
           <textarea name="fbPosts" rows="4" placeholder="https://www.facebook.com/reel/...">${esc((s.fbPosts || []).join('\n'))}</textarea></fieldset>
@@ -75,6 +78,7 @@
       e.preventDefault(); const f = new FormData(e.target); const out = { hours: {} };
       for (const [k] of links) out[k] = f.get(k);
       out.fbPosts = String(f.get('fbPosts') || '').split(/\s+/).map(x => x.trim()).filter(Boolean).slice(0, 3);
+      out.billsOn = !!f.get('billsOn'); out.billsSpecial = f.get('billsSpecial');
       out.announcement = f.get('announcement'); out.announcementOn = !!f.get('announcementOn');
       for (const d of DAYS) { const o = f.get('o_' + d).trim(), c = f.get('c_' + d).trim(); out.hours[d] = o && c ? [o, c] : []; }
       await api('/api/admin/settings', 'POST', out); toast('Saved'); load();

@@ -251,6 +251,32 @@ function home(s, menu) {
     </div>
   </section>
 
+  ${s.billsOn === false ? '' : `<section class="gameday" id="game-day">
+    <div class="gd-in">
+      <div class="gd-copy">
+        <p class="kicker light">Game Day · Go Bills</p>
+        <h2>Sundays are<em>family business.</em></h2>
+        <p>When the Bills are on, Penfield orders Capone’s. Sheet pizzas, wings and stacked subs for the whole living room. Order early — the kickoff rush is real.</p>
+        <div class="gd-special"><span class="gd-tag">This week’s play</span><p>${esc(s.billsSpecial || 'Order sheets and wings ahead for kickoff. Pickup or delivery, ready when you are.')}</p></div>
+        <div class="row-actions"><a class="btn btn-red btn-lg" href="${esc(s.orderUrl)}">Order for Game Day</a><a class="btn btn-ghost btn-lg" href="/catering">Feeding a big crowd?</a></div>
+      </div>
+      <figure class="playbook" aria-label="A chalkboard game plan that ends at pizza">
+        <svg viewBox="0 0 420 320" aria-hidden="true">
+          <g fill="none" stroke="#f4ecdb" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity=".92">
+            <path d="M20 250 H400" stroke-dasharray="2 12" opacity=".5"/>
+            <circle cx="70" cy="200" r="16"/><circle cx="150" cy="215" r="16"/><circle cx="230" cy="200" r="16"/>
+            <path d="M300 190 l24 24 m0 -24 l-24 24"/><path d="M110 120 l24 24 m0 -24 l-24 24"/><path d="M220 95 l24 24 m0 -24 l-24 24"/>
+            <path d="M70 182 C 80 120, 140 90, 190 70 S 300 50, 330 80"/><path d="M322 70 l12 12 l-16 4"/>
+            <path d="M150 197 C 160 160, 240 150, 280 130"/><path d="M272 124 l12 6 l-12 8"/>
+            <path d="M230 182 C 250 150, 300 150, 340 120" stroke-dasharray="8 8"/>
+          </g>
+          <g transform="translate(330 58)"><circle r="40" fill="#e3a63b"/><circle r="31" fill="#f3d36b"/><circle cx="-12" cy="-8" r="6" fill="#b3261e"/><circle cx="12" cy="-4" r="6" fill="#b3261e"/><circle cx="0" cy="14" r="6" fill="#b3261e"/><circle cx="-14" cy="14" r="4" fill="#b3261e"/></g>
+          <text x="210" y="300" fill="#f4ecdb" font-family="Special Elite, monospace" font-size="20" text-anchor="middle" opacity=".85">THE PLAY: EVERYBODY EATS</text>
+        </svg>
+      </figure>
+    </div>
+  </section>`}
+
   <section class="perks">
     <p class="kicker center">Join the Family</p>
     <div class="cards">

@@ -201,6 +201,24 @@ p{margin:0 0 1em}
 .sitdown-copy h2{font-size:clamp(44px,5.6vw,70px);color:#fff}
 .sitdown-copy p{color:#e6dbc8;font-size:21px}
 
+/* game day */
+.gameday{position:relative;overflow:hidden;background:#0a1f4d;color:#fff;
+  background-image:repeating-linear-gradient(90deg,transparent 0 118px,rgba(255,255,255,.07) 118px 120px),radial-gradient(ellipse at 80% 40%,rgba(196,16,46,.35),transparent 60%),linear-gradient(180deg,#0d2a66,#071737)}
+.gameday::before,.gameday::after{content:"";position:absolute;left:0;right:0;height:10px;background:repeating-linear-gradient(90deg,#c4102e 0 40px,#fff 40px 44px,#0a1f4d 44px 84px,#fff 84px 88px)}
+.gameday::before{top:0}.gameday::after{bottom:0}
+.gd-in{max-width:var(--max);margin:auto;padding:110px 24px;display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.gd-copy h2{font-size:clamp(44px,5.6vw,72px);color:#fff}
+.gd-copy h2 em{color:#ff5b6e}
+.gd-copy .kicker{color:#ff8a98}
+.gd-copy>p{color:#dfe6f5;font-size:21px;max-width:30em}
+.gd-special{background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.45);border-left:4px solid #c4102e;padding:16px 20px;margin:24px 0 8px;max-width:34em}
+.gd-tag{display:inline-block;font:600 13px/1 var(--cond);letter-spacing:.22em;text-transform:uppercase;color:#ffd166;margin-bottom:8px}
+.gd-special p{margin:0;font:19px/1.45 var(--type);color:#fff}
+.gameday .btn-red{background:#c4102e;border-color:#e2223f}
+.playbook{margin:0;background:#1e2a24;border:12px solid #6b4a2b;border-radius:6px;padding:18px;box-shadow:0 30px 70px rgba(0,0,0,.55),inset 0 0 60px rgba(0,0,0,.5);transform:rotate(1.5deg);
+  background-image:radial-gradient(ellipse at 30% 30%,rgba(255,255,255,.06),transparent 60%)}
+.playbook svg{display:block;width:100%;height:auto}
+
 /* join the family */
 .perks{max-width:var(--max);margin:auto;padding:110px 24px 100px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:20px}
@@ -361,6 +379,8 @@ p{margin:0 0 1em}
   .perks{padding:80px 20px 70px}
   .joint{grid-template-columns:1fr;padding-bottom:80px}
   .boss{grid-template-columns:1fr;gap:40px;padding-bottom:80px}
+  .gd-in{grid-template-columns:1fr;gap:40px;padding:80px 20px}
+  .playbook{transform:none}
   .boss-posts{grid-template-columns:1fr}
   .foot-in{grid-template-columns:1fr 1fr}
   .foot-brand{grid-column:1/-1}
@@ -389,3 +409,41 @@ p{margin:0 0 1em}
 }
 @media (prefers-reduced-motion:reduce){.grain,.smoke i,.hero-bg.kb,.scroll-cue span{animation:none}*{scroll-behavior:auto}}
 @media (max-width:520px){.hero-pre b{display:none}.hero-pre{gap:6px 12px}}
+
+/* desktop: bigger reading sizes */
+@media (min-width:901px){
+  :root{--max:1320px}
+  body{font-size:20px}
+  .announce{font-size:17px}
+  .nav a{font-size:18px}.nav a small{font-size:15px}
+  .status{font-size:16px}
+  .btn{font-size:16px}.btn-lg{font-size:18.5px}
+  .kicker{font-size:16px}
+  .arrow{font-size:16px}
+  .hero-pre{font-size:17px}
+  .lede{font-size:25px}
+  .hero-note{font-size:19px}
+  .deck{font-size:25px}
+  .clip h4{font-size:21px}.clip p{font-size:21px}.clip cite{font-size:16.5px}
+  .mast-top{font-size:15px}
+  .item-name{font-size:27px}.item-price{font-size:21px}.item p{font-size:19.5px}
+  .sizes{font-size:18px}.sizes b{font-size:22px}
+  .polaroid figcaption{font-size:19px}
+  .assoc-head p,.boss-copy p,.sitdown-copy p,.gd-copy>p{font-size:23px}
+  .file h3{font-size:36px}.file dl{font-size:18.5px}.file dt{font-size:14px}.file-no{font-size:16px}
+  .suspect figcaption{font-size:16.5px}
+  .gd-special p{font-size:21px}
+  .member b{font-size:44px}.member span:not(.m-top):not(.m-no){font-size:20px}
+  .addr{font-size:19px}.now{font-size:17px}
+  .hours{font-size:19px}.hours th{font-size:17px}.hours td{font-size:18.5px}
+  .territory p{font-size:21px}
+  .foot p{font-size:18.5px}.foot h4{font-size:16px}
+  .menu-tabs a{font-size:17px}
+  .menu-sec .num{font-size:17px}.menu-sec h2{font-size:52px}.menu-sec header p{font-size:22px}
+  .menu-fine{font-size:18px}
+  .faq dt{font-size:26px}.faq dd{font-size:20px}
+  .form-sub{font-size:21px}
+  .dossier label{font-size:16px}
+  .dossier input,.dossier select,.dossier textarea{font-size:19px}
+  .fine{font-size:16px}
+}
