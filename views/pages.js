@@ -48,7 +48,7 @@ function head(s, { title, desc, path = '/', bodyClass = '' }) {
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="/img/og.jpg">
 <link rel="icon" href="/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,700;0,6..96,900;1,6..96,500;1,6..96,700&family=Oswald:wght@500;600&family=Special+Elite&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,700;0,6..96,900;1,6..96,500;1,6..96,700&family=Oswald:wght@500;600;700&family=Courier+Prime:wght@400;700&family=Jost:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/img/hero-pizza.webp">
 <link rel="stylesheet" href="/css/site.css?v=${V['css/site.css']}">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
@@ -64,6 +64,7 @@ function header(s, active) {
     <nav class="nav" aria-label="Main">${nav.map(([h, l, a]) => `<a href="${h}"${active === h ? ' aria-current="page"' : ''}><small>${a}</small>${l}</a>`).join('')}</nav>
     <div class="top-cta">
       <a class="status" data-status href="/#joint"><i></i><span>Hours</span></a>
+      <a class="top-phone" href="${tel(s.phone)}" aria-label="Call Capone's at ${esc(s.phone)}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1z"/></svg>${esc(s.phone)}</a>
       <a class="btn btn-red" href="${esc(s.orderUrl)}" rel="noopener">Place an Order</a>
     </div>
     <button class="burger" aria-label="Open menu" aria-expanded="false" data-burger><span></span><span></span></button>
